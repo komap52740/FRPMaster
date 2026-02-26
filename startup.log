@@ -1,0 +1,183 @@
+ Image frpmaster-master-bot Building 
+ Image frpmaster-scheduler Building 
+ Image frpmaster-client-bot Building 
+ Image frpmaster-api Building 
+ Image frpmaster-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.24kB done
+#1 DONE 0.0s
+
+#2 [client-bot internal] load build definition from Dockerfile.client_bot
+#2 transferring dockerfile: 221B done
+#2 DONE 0.0s
+
+#3 [scheduler internal] load build definition from Dockerfile.scheduler
+#3 transferring dockerfile: 223B done
+#3 DONE 0.1s
+
+#4 [master-bot internal] load build definition from Dockerfile.master_bot
+#4 transferring dockerfile: 221B done
+#4 DONE 0.1s
+
+#5 [api internal] load build definition from Dockerfile.api
+#5 transferring dockerfile: 247B done
+#5 DONE 0.1s
+
+#6 [worker internal] load build definition from Dockerfile.worker
+#6 transferring dockerfile: 226B 0.0s done
+#6 DONE 0.1s
+
+#7 [worker internal] load metadata for docker.io/library/python:3.11-slim
+#7 DONE 1.3s
+
+#8 [api internal] load .dockerignore
+#8 transferring context: 2B 0.0s done
+#8 DONE 0.0s
+
+#9 [api internal] load build context
+#9 transferring context: 6.37kB 0.0s done
+#9 DONE 0.0s
+
+#10 [client-bot 1/5] FROM docker.io/library/python:3.11-slim@sha256:fba6f3b73795df99960f4269b297420bdbe01a8631fc31ea3f121f2486d332d0
+#10 resolve docker.io/library/python:3.11-slim@sha256:fba6f3b73795df99960f4269b297420bdbe01a8631fc31ea3f121f2486d332d0 0.0s done
+#10 DONE 0.1s
+
+#11 [api 2/5] WORKDIR /app
+#11 CACHED
+
+#12 [api 3/5] COPY requirements.txt .
+#12 CACHED
+
+#13 [api 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#13 CACHED
+
+#14 [master-bot 5/5] COPY . .
+#14 DONE 0.1s
+
+#15 [worker] exporting to image
+#15 exporting layers 0.1s done
+#15 exporting manifest sha256:8ffe186697ae8580a2f581d4eb7a11e9689e644b1ce00cc7f1f497fd34c50d0d
+#15 exporting manifest sha256:8ffe186697ae8580a2f581d4eb7a11e9689e644b1ce00cc7f1f497fd34c50d0d 0.0s done
+#15 exporting config sha256:5bbdef7ac1837c35b9104602a4eea96e1bea09ff4905ede0ca56eead63c8548f 0.0s done
+#15 exporting attestation manifest sha256:bea5e64307fe104353e5401dd942c3a47a0c52abc9365b2cdebe109ca3c8a526
+#15 exporting attestation manifest sha256:bea5e64307fe104353e5401dd942c3a47a0c52abc9365b2cdebe109ca3c8a526 0.1s done
+#15 exporting manifest list sha256:85ae99b222508f1f74c0867d17db26caf516407399d27a44e7e0e8a87c86ed5a 0.0s done
+#15 naming to docker.io/library/frpmaster-worker:latest
+#15 naming to docker.io/library/frpmaster-worker:latest done
+#15 unpacking to docker.io/library/frpmaster-worker:latest
+#15 unpacking to docker.io/library/frpmaster-worker:latest 0.2s done
+#15 DONE 0.7s
+
+#16 [api] exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:7d576d65f565375227e5807574be00c1515c3e2dfc07c9e4451088532e01d570 0.0s done
+#16 exporting config sha256:adc13350be4829a9c583589b70b4a42b1212972c044702d9e4f9cb5074198b18 0.0s done
+#16 exporting attestation manifest sha256:0e9b18375d0f70afda7561b639374c49d27fff085e666cec1ae44853f1330990 0.1s done
+#16 exporting manifest list sha256:08553d12621d0b21c05590074444d5b7e8b1bcdcd5bd0d3b6109ded3e1bdf600 0.0s done
+#16 naming to docker.io/library/frpmaster-api:latest done
+#16 unpacking to docker.io/library/frpmaster-api:latest 0.2s done
+#16 DONE 0.5s
+
+#17 [client-bot] exporting to image
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:04c258ac761455730865447f7e0418cdbcf663562721cabb84d720f034139a56 0.0s done
+#17 exporting config sha256:cd90e9406998e1ad53a67fde055c4340877cbdc20305798031e23ba52a3b8080 0.0s done
+#17 exporting attestation manifest sha256:84d28f75d23fe2570c04b4729fe3e0388f09eaf89335f5cf4daa9f74e56c1b9f 0.1s done
+#17 exporting manifest list sha256:e16bb91cb36fe273e66122e0771dabbe56c86d199e3b5e6076e73c55ba9501b5 0.0s done
+#17 naming to docker.io/library/frpmaster-client-bot:latest done
+#17 unpacking to docker.io/library/frpmaster-client-bot:latest 0.2s done
+#17 DONE 0.7s
+
+#18 [scheduler] exporting to image
+#18 exporting layers 0.1s done
+#18 exporting manifest sha256:6ae44b67605ee32f78958e38de93a38fa91fcf56677bcd2cc07776f32adea22d 0.0s done
+#18 exporting config sha256:24492aba5259e2695ff11c02ba89618c530d61f0ec29f4bf01fe5a057c801b6b 0.0s done
+#18 exporting attestation manifest sha256:9648df4905a0f93c314649b05dca7489f683e206ef8b1ae0a098d0044f78f3c6 0.1s done
+#18 exporting manifest list sha256:978df1ea943465044d2fb95ade849938d5d0e7112a0c031152275e0fa6d6042e 0.0s done
+#18 naming to docker.io/library/frpmaster-scheduler:latest done
+#18 unpacking to docker.io/library/frpmaster-scheduler:latest 0.2s done
+#18 DONE 0.7s
+
+#19 [master-bot] exporting to image
+#19 exporting layers 0.1s done
+#19 exporting manifest sha256:826fc812359ca9b33de7223baf09f44271e9d5fa8bdb5c18517d8d7ad85eb9c6 0.0s done
+#19 exporting config sha256:f7c9107dfdd73156d472a7945dd68b418df1da47124d606df7ee82bb8e804061 0.0s done
+#19 exporting attestation manifest sha256:9b0b4f12a7da5e6f88816356bfdf3968660c43b414aa982e546938bafee95197 0.1s done
+#19 exporting manifest list sha256:1324c5bd08d5364ecbc208cabd00579af9344adf72bd2f175be85db0071c9d35 0.0s done
+#19 naming to docker.io/library/frpmaster-master-bot:latest done
+#19 unpacking to docker.io/library/frpmaster-master-bot:latest 0.2s done
+#19 DONE 0.7s
+
+#20 [api] resolving provenance for metadata file
+#20 DONE 0.2s
+
+#21 [master-bot] resolving provenance for metadata file
+#21 DONE 0.1s
+
+#22 [scheduler] resolving provenance for metadata file
+#22 DONE 0.1s
+
+#23 [worker] resolving provenance for metadata file
+#23 DONE 0.2s
+
+#24 [client-bot] resolving provenance for metadata file
+#24 DONE 0.0s
+ Image frpmaster-scheduler Built 
+ Image frpmaster-worker Built 
+ Image frpmaster-client-bot Built 
+ Image frpmaster-api Built 
+ Image frpmaster-master-bot Built 
+ Container frpmaster-postgres-1 Running 
+ Container frpmaster-redis-1 Running 
+ Container frpmaster-worker-1 Creating 
+ Container frpmaster-prometheus-1 Creating 
+ Container traefik Creating 
+ Container frpmaster-grafana-1 Creating 
+ Container frpmaster-api-1 Recreate 
+ Container frpmaster-scheduler-1 Creating 
+ Container frpmaster-master-bot-1 Creating 
+ Container frpmaster-client-bot-1 Creating 
+ Container frpmaster-client-bot-1 Created 
+ Container frpmaster-grafana-1 Created 
+ Container frpmaster-worker-1 Created 
+ Container frpmaster-master-bot-1 Created 
+ Container frpmaster-scheduler-1 Created 
+ Container traefik Created 
+ Container frpmaster-prometheus-1 Created 
+ Container frpmaster-api-1 Recreated 
+ Container frpmaster-grafana-1 Starting 
+ Container frpmaster-prometheus-1 Starting 
+ Container traefik Starting 
+ Container frpmaster-postgres-1 Waiting 
+ Container frpmaster-redis-1 Waiting 
+ Container frpmaster-redis-1 Waiting 
+ Container frpmaster-postgres-1 Waiting 
+ Container frpmaster-postgres-1 Waiting 
+ Container frpmaster-redis-1 Waiting 
+ Container frpmaster-postgres-1 Waiting 
+ Container frpmaster-redis-1 Waiting 
+ Container frpmaster-postgres-1 Waiting 
+ Container frpmaster-redis-1 Waiting 
+ Container frpmaster-postgres-1 Healthy 
+ Container frpmaster-postgres-1 Healthy 
+ Container frpmaster-postgres-1 Healthy 
+ Container frpmaster-redis-1 Healthy 
+ Container frpmaster-postgres-1 Healthy 
+ Container frpmaster-master-bot-1 Starting 
+ Container frpmaster-postgres-1 Healthy 
+ Container frpmaster-redis-1 Healthy 
+ Container frpmaster-api-1 Starting 
+ Container frpmaster-redis-1 Healthy 
+ Container frpmaster-client-bot-1 Starting 
+ Container frpmaster-redis-1 Healthy 
+ Container frpmaster-scheduler-1 Starting 
+ Container frpmaster-redis-1 Healthy 
+ Container frpmaster-worker-1 Starting 
+ Container traefik Started 
+ Container frpmaster-prometheus-1 Started 
+ Container frpmaster-grafana-1 Started 
+ Container frpmaster-api-1 Started 
+ Container frpmaster-master-bot-1 Started 
+ Container frpmaster-client-bot-1 Started 
+ Container frpmaster-scheduler-1 Started 
+ Container frpmaster-worker-1 Started 

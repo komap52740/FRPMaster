@@ -1,0 +1,197 @@
+networks:
+  traefik-proxy:
+    name: traefik-proxy
+    driver: bridge
+
+volumes:
+  pg_data:
+  grafana_data:
+
+services:
+
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: frp
+      POSTGRES_PASSWORD: frp_pass
+      POSTGRES_DB: frp
+
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U frp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - traefik-proxy
+
+
+  redis:
+    image: redis:7
+    restart: always
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - traefik-proxy
+
+  client-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.client_bot
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./storage:/app/storage
+    command: python -m app.bots.client
+    networks:
+      - traefik-proxy
+    mem_limit: 256m
+
+
+  master-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.master_bot
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./storage:/app/storage
+    command: python -m app.bots.master
+    networks:
+      - traefik-proxy
+    mem_limit: 256m
+
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: python -m app.worker.outbox_worker
+    networks:
+      - traefik-proxy
+    mem_limit: 256m
+
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile.scheduler
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: python -m app.scheduler.jobs
+    networks:
+      - traefik-proxy
+    mem_limit: 256m
+
+  prometheus:
+    image: prom/prometheus
+    restart: always
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    networks:
+      - traefik-proxy
+    mem_limit: 512m
+
+  traefik:
+    image: traefik:v2.11
+    container_name: traefik
+    restart: always
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=traefik-proxy"
+      - "--entrypoints.web.address=:80"
+      - "--api.dashboard=true"
+    ports:
+      - "80:80"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "./letsencrypt:/letsencrypt"
+    networks:
+      - traefik-proxy
+    mem_limit: 256m
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: always
+    env_file:
+      - .env
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./storage:/app/storage
+    networks:
+      - traefik-proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-proxy"
+      - "traefik.http.routers.unlocktool.rule=Host(`unlocktool.androidmultitool.ru`)"
+      - "traefik.http.routers.unlocktool.entrypoints=web"
+      - "traefik.http.routers.unlocktool.priority=90"
+      - "traefik.http.services.unlocktool.loadbalancer.server.port=8102"
+    mem_limit: 512m
+command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+  grafana:
+    image: grafana/grafana
+    restart: always
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SERVER_ROOT_URL=http://unlocktool.androidmultitool.ru/grafana
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - traefik-proxy
+    mem_limit: 512m
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-proxy"
+      - "traefik.http.routers.grafana.rule=Host(`unlocktool.androidmultitool.ru`) && PathPrefix(`/grafana`)"
+      - "traefik.http.routers.grafana.priority=100"
+      - "traefik.http.routers.grafana.entrypoints=web"
+      - "traefik.http.services.grafana.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.grafana-strip.stripprefix.prefixes=/grafana"
+      - "traefik.http.routers.grafana.middlewares=grafana-strip"
